@@ -118,19 +118,125 @@ body::before{content:'';position:fixed;inset:0;background:linear-gradient(160deg
 .star:nth-child(1){top:10px;left:14px}.star:nth-child(2){top:14px;right:16px;animation-delay:.8s;font-size:13px}
 .star:nth-child(3){bottom:16px;left:18px;animation-delay:1.4s;font-size:14px}.star:nth-child(4){bottom:12px;right:14px;animation-delay:.4s}
 @keyframes twinkle{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.8;transform:scale(1.2)}}
+
+/* Pantalla de confirmación */
+.confirmed-card { padding: clamp(14px, 4svh, 24px) 16px 19px; }
+.confirmed-card .star { display: none; }
+.success-mark {
+  display: grid; place-items: center;
+  width: 48px; height: 48px; margin: 0 auto 8px;
+  border: 2px solid #fff; border-radius: 50%;
+  background: linear-gradient(#fa63b2, #c10062);
+  color: white; box-shadow: 0 0 0 2px #e459a8;
+}
+.success-mark svg { width: 30px; }
+#success-section h2 { font-size: clamp(22px, 6vw, 27px); line-height: 1.12; overflow-wrap: anywhere; }
+#success-title:focus { outline: none; }
+#success-section .success-sub { font-size: 14px; color: #732180; }
+.confirmed-card .ticket { margin: 14px auto 0; max-width: none; animation: slideUp .36s ease-out both; }
+.confirmed-card .ticket-top { padding: 9px 12px; }
+.confirmed-card .ticket-label { color: white; font-size: 11px; }
+.confirmed-card .ticket-divider { height: 15px; }
+.confirmed-card .ticket-bottom { padding: 5px 14px 13px; gap: 7px; }
+.confirmed-card .ticket-row { text-align: left; font-size: clamp(14px, 4vw, 16px); color: #5a126c; overflow-wrap: anywhere; }
+.confirmed-card .ticket-icon { flex: 0 0 21px; width: 21px; height: 21px; color: #861276; }
+.confirmed-card .back-btn {
+  display: grid; place-items: center; width: 100%; min-height: 46px;
+  background: linear-gradient(#ef4b9e, #ae0057); color: white;
+  border-color: white; box-shadow: 0 0 0 1px #dd3791, 0 3px 0 #8c034f;
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .confirmed-card .ticket { animation: none; }
+  .confirmed-card .back-btn { transition: none; }
+}
+
+
+/* Formulario móvil de asistencia */
+.card:not(.confirmed-card) { padding: 24px 16px 18px; }
+.card:not(.confirmed-card) .star { display: none; }
+.card-top-deco { top: -13px; }
+.card .invitation-mark {
+  display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 8px;
+  color: #fff; background: linear-gradient(#fa63b2, #bc005e);
+  border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #e459a8;
+  animation: none;
+}
+.invitation-mark svg { width: 28px; }
+.card h1 { font-size: clamp(21px, 5.7vw, 26px); line-height: 1.14; }
+.card .sub { font-size: 14px; color: #732180; margin-bottom: 12px; }
+.event-info { padding: 9px 11px; margin-bottom: 12px; gap: 5px; }
+.ev-row { color: #5a126c; text-align: left; font-size: clamp(14px, 4vw, 16px); overflow-wrap: anywhere; }
+.ev-badge { background: #ffe4f3; color: #861276; box-shadow: none; }
+.ev-badge svg { width: 21px; height: 21px; }
+.card:not(.confirmed-card) .divider { margin-bottom: 10px; }
+.form-label { color: #732180; font-size: 12px; letter-spacing: .35px; }
+.name-input { min-height: 46px; font-size: 16px; padding: 8px 11px; }
+.name-input::placeholder { color: #866493; }
+.confirm-btn {
+  min-height: 46px; margin-top: 9px; padding: 8px 11px;
+  background: linear-gradient(#ef4b9e, #ae0057); border: 2px solid white;
+  box-shadow: 0 0 0 1px #dd3791, 0 3px 0 #8c034f;
+}
+#error-msg:empty { display: none; }
+
+/* Paisaje e ilustración compartidos con la tarjeta de Zoe. */
+body::before { background: linear-gradient(155deg, #6b176044, #54267322 52%, #27113555); }
+.card {
+  background: linear-gradient(#fff9f9f5, #fff1f8fa);
+  box-shadow: 0 0 0 1px #e2429c, 0 9px 28px #47215559;
+}
+.card .invitation-mark { display: none; }
+.form-art {
+  display: block;
+  width: 100%;
+  height: clamp(60px, 16svh, 110px);
+  margin: 0 auto 5px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px #831d6c44);
+}
+.confirmed-card .success-mark { width: 33px; height: 33px; margin-bottom: 6px; }
+.confirmed-card .success-mark svg { width: 23px; }
+.card h1, #success-section h2 { color: #68127b; }
+.event-info { background: linear-gradient(140deg, #fff9fd, #ffe2f2); }
+.ev-row > span:not(.ev-badge), .ticket-row > span { min-width: 0; }
+.confirm-btn:focus-visible, .back-btn:focus-visible {
+  outline: 2px solid #6d1b84; outline-offset: 3px;
+}
+.name-input:not(:placeholder-shown) { border-color: #d73391; background: #fff; }
+.confirm-btn, .confirmed-card .back-btn { position: relative; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .name-input:not(:placeholder-shown) ~ .confirm-btn:not(:disabled)::after,
+  .confirmed-card .back-btn::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 37%, #fff7, transparent 63%);
+    animation: button-glint .65s ease-out both;
+  }
+  @keyframes button-glint {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+}
+@media (max-height: 590px) {
+  .card:not(.confirmed-card), .confirmed-card { padding-bottom: 13px; }
+  .form-art { height: clamp(54px, 14svh, 84px); }
+  .card .sub { margin-bottom: 8px; }
+}
+
 </style>
 </head>
 <body>
 <div class="card">
   <span class="star">✦</span><span class="star">♡</span><span class="star">✧</span><span class="star">✦</span>
-  <div class="card-top-deco">✦ Fiesta de Zoe ✦</div>
-  <span class="hero-emoji">🎀</span>
+  <div class="card-top-deco">Fiesta de Zoe</div>
+  <img class="form-art" src="zoe-amigas.png" width="1884" height="836" alt="Zoe con sus amigas de My Little Pony">
+  <span class="hero-emoji invitation-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="8" width="24" height="16" rx="3"/><path d="m5 10 11 8 11-8"/></svg></span>
   <h1>¡Estás invitado a la fiesta de Zoe!</h1>
-  <p class="sub">Confirma tu asistencia para que te esperemos ♡</p>
+  <p class="sub">Escribe tu nombre para confirmar tu asistencia.</p>
   <div class="event-info">
-    <div class="ev-row"><div class="ev-badge">🗓️</div><span id="ev-date">Cargando...</span></div>
-    <div class="ev-row"><div class="ev-badge">🕓</div><span id="ev-time">Cargando...</span></div>
-    <div class="ev-row"><div class="ev-badge">📍</div><span id="ev-place">Cargando...</span></div>
+    <div class="ev-row"><span class="ev-badge"><svg  viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="21" rx="4" fill="#ffe0f4"/><path d="M4 13h24M10 4v6m12-6v6"/><path d="M10 18h2m4 0h2m4 0h1m-13 5h2m4 0h2"/></svg></span><span id="ev-date">Cargando...</span></div>
+    <div class="ev-row"><span class="ev-badge"><svg  viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12" fill="#efe2ff"/><path d="M16 9v7l5 3"/></svg></span><span id="ev-time">Cargando...</span></div>
+    <div class="ev-row"><span class="ev-badge"><svg  viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 15-10 15S6 20 6 13a10 10 0 0 1 20 0Z" fill="#ffd5ed"/><circle cx="16" cy="13" r="3.2"/></svg></span><span id="ev-place">Mz I Lt 3, Nuevo Amanecer</span></div>
     <div class="ev-row" id="ev-extra-row" style="display:none"><div class="ev-badge">✦</div><span id="ev-extra"></span></div>
   </div>
   <div class="divider"></div>
@@ -138,18 +244,18 @@ body::before{content:'';position:fixed;inset:0;background:linear-gradient(160deg
     <form id="rsvp-form" novalidate>
       <label class="form-label" for="guest-name">Tu nombre completo</label>
       <input type="text" class="name-input" id="guest-name" placeholder="Escribe tu nombre aquí" autocomplete="name" required maxlength="60">
-      <button type="submit" class="confirm-btn" id="confirm-btn">♡ Confirmar mi asistencia</button>
+      <button type="submit" class="confirm-btn" id="confirm-btn">Confirmar mi asistencia</button>
       <p id="error-msg" aria-live="polite"></p>
     </form>
   </div>
   <div id="success-section" aria-live="polite">
-    <span class="success-emoji">🎉</span>
-    <h2>¡Confirmado!</h2>
-    <p class="success-sub" id="success-msg">¡Guarda tu entrada mágica! ♡</p>
+    <span class="success-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m8 16 5 5 11-11"/></svg></span>
+    <h2 id="success-title" tabindex="-1">¡Asistencia confirmada!</h2>
+    <p class="success-sub" id="success-msg">¡Te esperamos en el cumpleaños de Zoe!</p>
     <div class="ticket" id="ticket">
       <div class="ticket-top">
-        <div class="ticket-label">✦ TU ENTRADA MÁGICA ✦</div>
-        <div class="ticket-name" id="ticket-name">—</div>
+        <div class="ticket-label">Nos vemos en la fiesta</div>
+        
       </div>
       <div class="ticket-divider">
         <span class="ticket-circle left"></span>
@@ -157,13 +263,13 @@ body::before{content:'';position:fixed;inset:0;background:linear-gradient(160deg
         <span class="ticket-circle right"></span>
       </div>
       <div class="ticket-bottom">
-        <div class="ticket-row"><span class="ticket-icon">🗓️</span><span id="ticket-date">12 de diciembre</span></div>
-        <div class="ticket-row"><span class="ticket-icon">🕓</span><span id="ticket-time">4:00 PM</span></div>
-        <div class="ticket-row"><span class="ticket-icon">📍</span><span id="ticket-place">Mz I Lt 3, Nuevo Amanecer</span></div>
-        <div class="ticket-esperamos">¡Te esperamos! 🎀</div>
+        <div class="ticket-row"><svg class="ticket-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="21" rx="4" fill="#ffe0f4"/><path d="M4 13h24M10 4v6m12-6v6"/><path d="M10 18h2m4 0h2m4 0h1m-13 5h2m4 0h2"/></svg><span id="ticket-date">12 de diciembre</span></div>
+        <div class="ticket-row"><svg class="ticket-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12" fill="#efe2ff"/><path d="M16 9v7l5 3"/></svg><span id="ticket-time">4:00 PM</span></div>
+        <div class="ticket-row"><svg class="ticket-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 15-10 15S6 20 6 13a10 10 0 0 1 20 0Z" fill="#ffd5ed"/><circle cx="16" cy="13" r="3.2"/></svg><span id="ticket-place">Mz I Lt 3, Nuevo Amanecer</span></div>
+
       </div>
     </div>
-    <a href="index.html" class="back-btn">🎀 Ver la invitación completa</a>
+    <a href="index.html#tarjeta=1" class="back-btn" id="back-to-card">Volver a la invitación</a>
   </div>
 </div>
 <script>
@@ -198,12 +304,11 @@ document.getElementById('rsvp-form').addEventListener('submit',async e=>{
   btn.disabled=true;btn.textContent='Guardando...';
   try{
     const existing=await sbFetch('rsvp?name=ilike.'+encodeURIComponent(name)+'&select=id');
-    if(existing&&existing.length){errEl.textContent='✦ Ya confirmaste con ese nombre ♡';btn.disabled=false;btn.textContent='♡ Confirmar mi asistencia';return;}
+    if(existing&&existing.length){errEl.textContent='✦ Ya confirmaste con ese nombre ♡';btn.disabled=false;btn.textContent='Confirmar mi asistencia';return;}
     await sbFetch('rsvp',{method:'POST',body:JSON.stringify({name})});
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      for(let i=0;i<80;i++){const p=document.createElement('span');p.className='confetti';p.textContent=['✦','♥','●','★','♡'][i%5];p.style.cssText=`left:${Math.random()*100}%;color:${['#f96cc2','#d4187e','#c58ad8','#ffda55','#9cd6ec'][i%5]};font-size:${10+Math.random()*20}px;animation-delay:${Math.random()*.6}s`;document.body.append(p);setTimeout(()=>p.remove(),4000);}
-    }
-    document.getElementById('ticket-name').textContent=name;
+    document.getElementById('success-title').textContent = '¡Asistencia confirmada, ' + name + '!';
+    const cardParams = new URLSearchParams({ tarjeta: '1', invitado: name });
+    document.getElementById('back-to-card').href = 'index.html#' + cardParams.toString();
     document.getElementById('ticket-date').textContent=document.getElementById('ev-date').textContent;
     document.getElementById('ticket-time').textContent=document.getElementById('ev-time').textContent;
     document.getElementById('ticket-place').textContent=document.getElementById('ev-place').textContent;
@@ -216,9 +321,13 @@ document.getElementById('rsvp-form').addEventListener('submit',async e=>{
     document.querySelector('.divider').style.display='none';
     document.querySelector('.star:nth-child(1)').style.display='none';
     document.getElementById('form-section').style.display='none';
+    document.querySelector('.card').classList.add('confirmed-card');
     document.getElementById('success-section').style.display='block';
-  }catch(err){errEl.textContent='Error: '+err.message;btn.disabled=false;btn.textContent='♡ Confirmar mi asistencia';}
+    document.getElementById('success-title').focus({ preventScroll: true });
+  }catch(err){errEl.textContent='Error: '+err.message;btn.disabled=false;btn.textContent='Confirmar mi asistencia';}
 });
+
+
 </script>
 </body>
 </html>

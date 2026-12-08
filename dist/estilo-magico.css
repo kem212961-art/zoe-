@@ -52,3 +52,313 @@ header{color:#85328d}.brand{background:#fff9fccc;border:1px solid #fff;padding:4
 .loading-car{padding:4px 0 10px}.loading-car img{max-height:100%;object-fit:contain;object-position:center bottom}
 
 .music-toggle{position:fixed;z-index:12;top:max(12px,env(safe-area-inset-top));right:max(13px,env(safe-area-inset-right));display:grid;place-items:center;width:38px;height:38px;border:2px solid white;border-radius:50%;background:linear-gradient(#ff8ac8,#e72a8c);color:white;font-size:18px;font-weight:800;box-shadow:0 0 0 1px #e8a5ce,0 3px 0 #b42b78;cursor:pointer}.music-toggle:focus-visible{outline:3px solid #773183;outline-offset:4px}@media(max-width:600px){.music-toggle{width:32px;height:32px;top:14px;right:18px;font-size:15px}}
+
+/* Tarjeta móvil inspirada en la referencia de Zoe. */
+@media (max-width: 600px) {
+  #invitation-card {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    padding: 9px;
+    background: #68b954 url('fondo-castillo.png') center / cover no-repeat;
+  }
+
+  #invitation-card > main {
+    height: auto;
+    min-height: calc(100svh - 18px);
+    gap: 14px;
+    padding: 14px 9px max(16px, env(safe-area-inset-bottom));
+    border: 2px solid #fff;
+    border-radius: 29px;
+    box-shadow: inset 0 0 14px #fff7;
+  }
+
+  #invitation-card .hero {
+    flex: 0 0 auto;
+    overflow: visible;
+    gap: 9px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  #invitation-card .eyebrow {
+    max-width: calc(100% - 72px);
+    padding: 5px 12px;
+    border-color: #ff329d;
+    color: #b10060;
+    font: 800 clamp(12px, 3.7vw, 20px)/1.1 'Baloo 2', sans-serif;
+    letter-spacing: normal;
+    background: linear-gradient(#fff, #ffdef2);
+    box-shadow: 0 3px 0 #a90060, inset 0 0 0 2px #fff;
+  }
+
+  #invitation-card .music-toggle {
+    position: absolute;
+    top: 16px;
+    right: 15px;
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+    background: linear-gradient(#fb79c2, #e90076 55%, #8d064e);
+    box-shadow: 0 0 0 2px #ec389f, 0 4px 0 #8d064e;
+  }
+
+  #invitation-card .adventure,
+  #invitation-card .hero .age,
+  #invitation-card .hero .intro {
+    margin: 4px 0 0;
+    color: #520876;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 3px #fff;
+    text-shadow: 0 2px 2px #a4006455;
+  }
+
+  #invitation-card .adventure { font-size: clamp(18px, 5.4vw, 30px); line-height: 1.05; }
+  #invitation-card .castle-scene {
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    filter: drop-shadow(0 4px 5px #46126557);
+  }
+  #invitation-card .hero .age { font-size: clamp(27px, 8vw, 47px); }
+  #invitation-card .five { color: #e5057c; }
+
+  #invitation-card .party-countdown { padding: 0; margin: 4px 0 0; }
+  #invitation-card .countdown-grid { gap: 3px; align-items: start; }
+  #invitation-card .cd-unit { flex: 1; min-width: 0; gap: 4px; }
+  #invitation-card .cd-box {
+    width: 100%;
+    padding: 7px 0;
+    border: 2px solid #fff;
+    border-radius: 14px;
+    background: linear-gradient(#ff8acc, #f7158e 37%, #b00059);
+    box-shadow: 0 3px 0 #8c034b, inset 0 0 0 2px #ffacd4;
+  }
+  #invitation-card .cd-num { font-size: clamp(25px, 8.3vw, 46px) !important; }
+  #invitation-card .cd-label {
+    width: 88%;
+    padding: 2px 0;
+    border: 1px solid white;
+    border-radius: 20px;
+    background: linear-gradient(#982aaf, #57076b);
+    color: white;
+    font-size: clamp(10px, 2.8vw, 14px);
+    text-shadow: none;
+  }
+  #invitation-card .cd-sep { padding: 0; font-size: clamp(20px, 6vw, 32px); }
+  #invitation-card .hero .intro { font-size: clamp(14px, 3.8vw, 21px); line-height: 1.15; }
+
+  #invitation-card .details .grid {
+    margin: 0 0 12px;
+    border: 2px solid #fff;
+    background: linear-gradient(#fff9fd, #ffdff3);
+    box-shadow: 0 0 0 2px #f32f9c, 0 4px 6px #76204d55;
+  }
+  #invitation-card .details .item { min-width: 0; padding: 9px 4px; }
+  #invitation-card .item + .item { border-left-color: #f78ec6; }
+  #invitation-card .item .icon { font-size: 23px; }
+  #invitation-card .item h3 { font-size: clamp(9px, 2.5vw, 13px); letter-spacing: 0; }
+  #invitation-card .item p {
+    font-size: clamp(12px, 3.5vw, 18px);
+    color: #580975;
+    overflow-wrap: anywhere;
+  }
+
+  #invitation-card #rsvp {
+    width: min(96%, 440px);
+    min-height: 48px;
+    font-size: clamp(17px, 5vw, 28px) !important;
+    background: linear-gradient(#ff7dc9, #ef037d 50%, #ad0054) !important;
+    box-shadow: 0 0 0 2px #e52c91, 0 4px 0 #8c034a, inset 0 0 0 2px #ffadd4;
+  }
+  #invitation-card .gift-line {
+    margin-top: 12px;
+    padding: 6px 12px;
+    background: #fff1fa;
+    color: #85035e;
+    font-size: clamp(14px, 4vw, 21px);
+  }
+
+  /* Reservar espacio para los datos y el botón, y ajustar la ilustración al alto restante. */
+  #invitation-card {
+    height: 100svh;
+    padding: clamp(4px, 1.1svh, 8px);
+  }
+  #invitation-card > main {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100%;
+    min-height: 0;
+    gap: clamp(4px, 1svh, 9px);
+    padding: clamp(5px, 1.4svh, 12px) 7px max(6px, env(safe-area-inset-bottom));
+  }
+  #invitation-card .hero {
+    min-height: 0;
+    justify-content: center;
+    gap: clamp(3px, 0.8svh, 8px);
+  }
+  #invitation-card .hero > :not(.zoe-art) { flex-shrink: 0; }
+  #invitation-card .castle-scene {
+    flex: 0 1 auto;
+    height: clamp(40px, 27svh, 255px);
+    min-height: 0;
+    object-fit: contain;
+  }
+  #invitation-card .music-toggle { top: 10px; right: 10px; }
+  #invitation-card .adventure { font-size: clamp(14px, min(5vw, 3.4svh), 27px); }
+  #invitation-card .hero .age { font-size: clamp(22px, min(8vw, 5.3svh), 42px); }
+  #invitation-card .hero .intro {
+    max-width: 100%;
+    font-size: clamp(11px, min(3.7vw, 2.65svh), 19px);
+    -webkit-text-stroke-width: 2px;
+  }
+  #invitation-card .cd-box { padding: clamp(2px, 0.8svh, 6px) 0; }
+  #invitation-card .cd-num { font-size: clamp(22px, min(8vw, 5.6svh), 43px) !important; }
+  #invitation-card .cd-label { padding: 0; }
+  #invitation-card .details .grid { margin-bottom: clamp(5px, 1.2svh, 10px); }
+  #invitation-card .details .item { padding: clamp(3px, 0.9svh, 7px) 3px; }
+  #invitation-card .item .icon { font-size: clamp(13px, 2.9svh, 21px); margin: 0; }
+  #invitation-card .item h3 { margin: 2px 0; line-height: 1.1; }
+  #invitation-card .item p { font-size: clamp(11px, min(3.45vw, 2.6svh), 16px); line-height: 1.12; }
+  #invitation-card #rsvp { min-height: 44px; padding-block: 4px !important; text-decoration: none; }
+  #invitation-card .gift-line {
+    margin-top: clamp(5px, 1svh, 9px);
+    padding: 3px 9px;
+    font-size: clamp(11px, min(3.8vw, 2.55svh), 18px);
+  }
+
+}
+
+
+
+.detail-icon {
+  display: block;
+  width: clamp(16px, 3.5svh, 26px);
+  height: auto;
+  margin: 0 auto;
+  color: #861276;
+}
+.castle-scene {
+  display: block;
+  width: 100%;
+
+  object-position: center 42%;
+}
+@media (max-width: 600px) {
+  #invitation-card .castle-scene { object-fit: contain; }
+}
+
+/* Ajustes de lectura y acabado para la tarjeta móvil. */
+@media (max-width: 600px) {
+  #invitation-card {
+    --control-edge: #fff8fc;
+    --control-gloss: #ffb4db;
+    --control-shadow: #91064f;
+  }
+
+  #invitation-card .hero .intro {
+    padding-inline: 7px;
+    border-radius: 12px;
+    background: radial-gradient(ellipse at center, #fff8fbed 42%, #fff8fb00 76%);
+    text-shadow: 0 0 5px #fff;
+  }
+
+  #invitation-card .details .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) minmax(0, 1.25fr);
+  }
+  #invitation-card .detail-icon { width: clamp(14px, 2.9svh, 21px); }
+  #invitation-card .item p { font-weight: 800; }
+  #invitation-card #inv-detail-place { overflow-wrap: break-word; }
+
+  #invitation-card .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr) auto) minmax(0, 1fr);
+    align-items: start;
+    --countdown-digit-size: clamp(22px, min(8vw, 5.6svh), 43px);
+    --countdown-box-padding: clamp(2px, 0.8svh, 6px);
+  }
+  #invitation-card .cd-box {
+    display: grid;
+    place-items: center;
+    padding-block: var(--countdown-box-padding);
+  }
+  #invitation-card .cd-num { font-variant-numeric: tabular-nums; }
+  #invitation-card .cd-sep {
+    display: grid;
+    place-items: center;
+    height: calc(var(--countdown-digit-size) + 2 * var(--countdown-box-padding) + 4px);
+    line-height: 1;
+  }
+  #invitation-card .cd-label { width: 90%; }
+
+  #invitation-card .music-toggle,
+  #invitation-card .cd-box,
+  #invitation-card #rsvp {
+    border: 2px solid var(--control-edge) !important;
+    box-shadow: 0 3px 0 var(--control-shadow), inset 0 0 0 2px var(--control-gloss);
+  }
+}
+
+/* Animaciones de la tarjeta abierta. */
+@media (max-width: 600px) {
+  #invitation-card .zoe-art {
+    position: relative;
+    width: 100%;
+    height: clamp(40px, 27svh, 255px);
+    min-height: 0;
+    flex: 0 1 auto;
+    overflow: hidden;
+  }
+  #invitation-card .zoe-art .castle-scene { height: 100%; }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  #invitation-card:not([hidden]) .zoe-art {
+    animation: zoe-arrival 520ms ease-out both;
+  }
+  #invitation-card:not([hidden]) .zoe-art::after,
+  #invitation-card:not([hidden]) #rsvp::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 40%, #fff9 50%, transparent 60%) 180% 0 / 260% 100% no-repeat;
+    opacity: 0;
+    animation: zoe-shine 650ms ease-out 520ms both;
+  }
+  #invitation-card:not([hidden]) .zoe-art::after {
+    inset: 57% 24% 0;
+    -webkit-mask: radial-gradient(ellipse, #000 36%, transparent 72%);
+    mask: radial-gradient(ellipse, #000 36%, transparent 72%);
+  }
+  #invitation-card #rsvp { overflow: hidden; }
+  #invitation-card:not([hidden]) #rsvp::after {
+    border-radius: inherit;
+    animation-delay: 1200ms;
+  }
+  #invitation-card #rsvp:active { transform: translateY(2px) scale(.98); }
+
+  @keyframes zoe-arrival {
+    0% { opacity: 0; transform: translateY(7px) scale(.96); }
+    68% { opacity: 1; transform: translateY(-2px) scale(1.015); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes zoe-shine {
+    0% { opacity: 0; background-position: 180% 0; }
+    28%, 65% { opacity: 1; }
+    100% { opacity: 0; background-position: -80% 0; }
+  }
+}
+#invitation-card #rsvp.guest-welcome {
+  margin: 0;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  #invitation-card #rsvp.guest-welcome { font-size: clamp(12px, 3.6vw, 19px) !important; }
+}
