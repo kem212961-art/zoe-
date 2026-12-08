@@ -415,12 +415,13 @@ function renderDashboard(){
 
   // Dona
   const circ=2*Math.PI*52;
-  const meta=total||1;
   const pct=1;
-  document.getElementById('donut-arc').setAttribute('stroke-dasharray',`${circ*pct} ${circ*(1-pct)}`);
-  document.getElementById('donut-num').textContent=total;
-  document.getElementById('donut-total').textContent='total';
-  document.getElementById('donut-legend').innerHTML=`
+  const donutArc=document.getElementById('donut-arc');
+  const donutNum=document.getElementById('donut-num');
+  const donutLegend=document.getElementById('donut-legend');
+  if(donutArc)donutArc.setAttribute('stroke-dasharray',`${circ*pct} ${circ*(1-pct)}`);
+  if(donutNum)donutNum.textContent=total;
+  if(donutLegend)donutLegend.innerHTML=`
     <div class="legend-item"><span class="legend-dot" style="background:#f96cc2"></span>Confirmados: ${total}</div>`;
 }
 
