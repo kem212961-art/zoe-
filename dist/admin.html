@@ -357,6 +357,7 @@ function switchView(name){
   document.querySelectorAll('.nav-btn').forEach(n=>n.classList.remove('active'));
   document.getElementById('view-'+name).classList.add('active');
   document.querySelector(`[data-view="${name}"]`).classList.add('active');
+  if(name==='guests') loadRsvpData();
 }
 
 // ── Evento ──
