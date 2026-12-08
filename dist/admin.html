@@ -392,10 +392,14 @@ function renderDashboard(){
   const today=allRsvp.filter(r=>new Date(r.created_at).toDateString()===now.toDateString()).length;
   const weekAgo=new Date(now-7*86400000);
   const week=allRsvp.filter(r=>new Date(r.created_at)>=weekAgo).length;
-  document.getElementById('kpi-total').textContent=total;
-  document.getElementById('kpi-today').textContent=today;
-  document.getElementById('kpi-today-date').textContent=now.toLocaleDateString('es-PE',{day:'numeric',month:'short'});
-  document.getElementById('kpi-week').textContent=week;
+  const kpiTotal=document.getElementById('kpi-total');
+  const kpiToday=document.getElementById('kpi-today');
+  const kpiTodayDate=document.getElementById('kpi-today-date');
+  const kpiWeek=document.getElementById('kpi-week');
+  if(kpiTotal)kpiTotal.textContent=total;
+  if(kpiToday)kpiToday.textContent=today;
+  if(kpiTodayDate)kpiTodayDate.textContent=now.toLocaleDateString('es-PE',{day:'numeric',month:'short'});
+  if(kpiWeek)kpiWeek.textContent=week;
 
   // Barras por día (últimos 7 días)
   const days=[];
