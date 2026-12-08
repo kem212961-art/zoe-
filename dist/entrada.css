@@ -1,6 +1,6 @@
 [hidden]{display:none!important}
 body.in-entry{overflow:hidden}
-.entry-screen{position:fixed;inset:0;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px max(22px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom));background:linear-gradient(#fff7fc87,#f1ddfaab),url('fondo-castillo.png') center/cover;z-index:20;overflow:hidden}
+.entry-screen{position:fixed;inset:0;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px max(22px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom));background:linear-gradient(#fff7fc87,#f1ddfaab),url('fondo-castillo.webp') center/cover;z-index:20;overflow:hidden}
 .entry-inner{position:relative;width:min(100%,460px);display:flex;flex-direction:column;align-items:center;gap:16px}
 .entry-label{font-size:10px;letter-spacing:3px;font-weight:700;background:#ffffffd9;padding:8px 17px;border-radius:25px}
 .entry-screen h2{font-size:clamp(31px,6vw,44px);margin:0;line-height:1.12;color:#80469b;text-shadow:0 2px 0 #fff}
